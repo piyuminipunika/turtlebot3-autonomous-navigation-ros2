@@ -15,10 +15,8 @@ from geometry_msgs.msg import PoseStamped
 from action_msgs.msg import GoalStatus
 
 
-ROOM_FILE = (
-    Path.home()
-    / "autonomous_robot/config/room_locations.yaml"
-)
+PROJECT_DIR = Path(__file__).resolve().parent.parent
+ROOM_FILE = PROJECT_DIR / "config" / "room_locations.yaml"
 
 
 class RoomNavigator(Node):

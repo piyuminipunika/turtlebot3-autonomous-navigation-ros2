@@ -7,8 +7,10 @@ source "$HOME/turtlebot3_ws/install/setup.bash"
 
 export TURTLEBOT3_MODEL=waffle_pi
 
-MAP="$HOME/autonomous_robot/maps/house_map_final.yaml"
-PARAMS="$HOME/autonomous_robot/config/house_nav2.yaml"
+PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+
+MAP="$PROJECT_DIR/maps/house_map_final.yaml"
+PARAMS="$PROJECT_DIR/config/house_nav2.yaml"
 
 RVIZ_CONFIG="/opt/ros/jazzy/share/nav2_bringup/rviz/nav2_default_view.rviz"
 
@@ -237,7 +239,7 @@ if [ "$RVIZ_READY" -eq 0 ]; then
 
     rviz2 -d "$RVIZ_CONFIG" \
         --ros-args -p use_sim_time:=true \
-        > "$HOME/autonomous_robot/rviz_startup.log" 2>&1 &
+        > "$PROJECT_DIR/rviz_startup.log" 2>&1 &
 
     sleep 5
 
@@ -248,7 +250,7 @@ fi
 
 if [ "$RVIZ_READY" -eq 0 ]; then
     echo "WARNING: RViz did not start."
-    echo "Check ~/autonomous_robot/rviz_startup.log"
+    echo "Check $PROJECT_DIR/rviz_startup.log"
 else
     echo "SUCCESS: RViz process detected!"
 fi

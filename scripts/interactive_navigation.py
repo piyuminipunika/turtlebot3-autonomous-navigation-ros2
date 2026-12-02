@@ -5,19 +5,16 @@ from pathlib import Path
 
 import yaml
 
-sys.path.insert(
-    0,
-    str(Path.home() / "autonomous_robot/scripts")
-)
+SCRIPT_DIR = Path(__file__).resolve().parent
+PROJECT_DIR = SCRIPT_DIR.parent
+
+sys.path.insert(0, str(SCRIPT_DIR))
 
 import rclpy
 from go_to_room import RoomNavigator
 
 
-ROOM_FILE = (
-    Path.home()
-    / "autonomous_robot/config/room_locations.yaml"
-)
+ROOM_FILE = PROJECT_DIR / "config" / "room_locations.yaml"
 
 
 def main():
