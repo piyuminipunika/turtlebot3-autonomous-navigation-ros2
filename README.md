@@ -57,6 +57,35 @@ This project uses an existing open-source Frontier Exploration implementation to
 5. The map is updated as the robot explores new areas.
 6. This process repeats to progressively explore the environment.
 
+---
+
+## 🎥 Project Demonstrations
+
+### 🗺️ 1. Autonomous SLAM Mapping
+
+This demonstration shows the TurtleBot3 Waffle Pi autonomously
+exploring an unknown indoor environment using:
+
+- SLAM Toolbox for occupancy grid mapping
+- Frontier Exploration for selecting unexplored regions
+- Nav2 for autonomous navigation
+
+**Watch the autonomous mapping demonstration:**
+
+https://github.com/user-attachments/assets/52e2b0ce-497b-4925-852a-c697398b1750
+
+### 🤖 2. Autonomous Room Navigation
+
+This demonstration shows the robot navigating between predefined
+rooms using AMCL localization and the Nav2 navigation framework.
+
+The robot accepts destination commands through a Python-based
+interactive navigation interface.
+
+**Watch the autonomous navigation demonstration:**
+
+https://github.com/user-attachments/assets/3923b081-d822-4a98-8d88-b78218e747d0
+
 ### Original Implementation and Attribution
 
 **Original Repository:**  
